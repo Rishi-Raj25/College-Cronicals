@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNI QUEST — The Inheritance Chronicles</title>
+  <meta name="description" content="A pixel-art platformer that teaches C++ multilevel inheritance. Collect coins, fill in your class data, and unlock the full inheritance chain!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div id="gw">
+    <!-- Game Canvas -->
+    <canvas id="gc" width="960" height="540"></canvas>
+
+    <!-- HUD (shown during gameplay) -->
+    <div id="hud">
+      <div id="hud-name">---</div>
+      <div id="hud-coins"><span id="coin-icon">🪙</span> <span id="coin-count">0</span>/<span id="coin-target">3</span></div>
+      <div id="hud-class">[ PERSON ]</div>
+    </div>
+
+    <!-- Data Entry Popup -->
+    <div id="popup">
+      <div class="popup-box">
+        <div class="popup-title-row">
+          <span class="popup-pixel-icon">📋</span>
+          <span id="popup-title">ENTER YOUR DETAILS</span>
+        </div>
+        <div class="popup-legend">
+          <span class="leg-inherited">⬛ INHERITED (locked)</span>
+          <span class="leg-new">★ NEW (fill in!)</span>
+        </div>
+        <div id="popup-fields"></div>
+        <button id="popup-submit" onclick="submitPopup()">CONFIRM ▶</button>
+      </div>
+    </div>
+
+    <!-- Level Complete Banner -->
+    <div id="lvl-complete">
+      <div class="lc-box">
+        <div id="lc-title">LEVEL COMPLETE!</div>
+        <div id="lc-sub"></div>
+        <button id="lc-btn" onclick="nextLevel()">NEXT LEVEL ▶</button>
+      </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="win-screen">
+      <div id="win-inner">
+        <div id="win-title">🎓 INHERITANCE UNLOCKED! 🎓</div>
+        <div id="win-chain"></div>
+        <div id="win-cpp-section">
+          <div class="cpp-label">— YOUR C++ OBJECT —</div>
+          <pre id="win-cpp"></pre>
+        </div>
+        <button id="win-replay" onclick="replayGame()">▶ PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Touch Controls (Mobile only) -->
+    <div id="touch-controls">
+      <div class="dpad">
+        <div id="touch-up" class="dpad-btn up"></div>
+        <div id="touch-right" class="dpad-btn right"></div>
+        <div id="touch-down" class="dpad-btn down"></div>
+        <div id="touch-left" class="dpad-btn left"></div>
+      </div>
+      <div id="touch-jump" class="action-btn">A</div>
+    </div>
+    <div id="touch-start" style="position:absolute; inset:0; z-index:150; display:none;"></div>
+
+    <!-- Controller hint -->
+    <div id="ctrl-hint" style="display:none">🎮 Controller Connected!</div>
+  </div>
+
+  <!-- Scripts (loaded as modules) -->
+  <script src="src/constants.js?v=2"></script>
+  <script src="src/input.js?v=2"></script>
+  <script src="src/audio.js?v=2"></script>
+  <script src="src/draw.js?v=2"></script>
+  <script src="src/physics.js?v=2"></script>
+  <script src="src/enemies.js?v=2"></script>
+  <script src="src/ui.js?v=2"></script>
+  <script src="src/game.js?v=2"></script>
+  <script src="src/main.js?v=2"></script>
+</body>
+</html>
